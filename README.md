@@ -5,7 +5,7 @@
 
 Tessera is a lightweight Android home screen built from scratch in Kotlin and XML. Its visual language follows recent Pixel Launcher / Material You: rounded surfaces, dynamic color from the wallpaper, squircle-ready icons and a five-app dock. Tessera's own identity lives in **motion** — mosaic tiles assembling, a wipe that grows from the icon you tapped, and a folder that opens with a dolly zoom.
 
-Version 1.0 (versionCode 170) is the current release in this repository.
+Version 1.0.1 (versionCode 171) is the current release in this repository.
 
 ## Screenshots
 

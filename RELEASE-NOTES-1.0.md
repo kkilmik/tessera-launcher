@@ -1,6 +1,6 @@
 # Tessera 1.0
 
-Tessera 1.0 (versionCode 170) is the first published release of the project: a lightweight Android launcher written from scratch in Kotlin and XML, without Compose or heavy dependencies.
+Tessera 1.0.1 (versionCode 171) is the current published release of the project: a lightweight Android launcher written from scratch in Kotlin and XML, without Compose or heavy dependencies.
 
 ## Highlights
 
