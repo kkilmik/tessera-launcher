@@ -1,11 +1,11 @@
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="docs/banner-light.png">
-  <img alt="Tessera, your pixel-like launcher" src="docs/banner-dark.png">
+  <img alt="Tessera, a Pixel-style Android launcher" src="docs/banner-dark.png">
 </picture>
 
-Tessera is a lightweight Android home screen built from scratch in Kotlin and XML. It follows the clean Pixel-style layout while carrying its own visual identity: square mosaic tiles, thin grout lines, and a restrained red accent.
+Tessera is a lightweight Android home screen built from scratch in Kotlin and XML. Its visual language follows recent Pixel Launcher / Material You: rounded surfaces, dynamic color from the wallpaper, squircle-ready icons and a five-app dock. Tessera's own identity lives in **motion** — mosaic tiles assembling, a wipe that grows from the icon you tapped, and a folder that opens with a dolly zoom.
 
-Version 1.0 is the first release published in this repository.
+Version 1.0 (versionCode 170) is the current release in this repository.
 
 ## Screenshots
 
@@ -13,38 +13,36 @@ Version 1.0 is the first release published in this repository.
 
 ## Features
 
-- **Home screen** — a single four-column grid in portrait, with a customizable dock and a search bar. Configure position, Apps or Web mode, accent color, corner radius, opacity, outline, and search-engine logo.
-- **App drawer** — instant search with smart matching, alphabetical index, sorting, recent and most-used rows, and hidden apps.
-- **Widgets** — add, preview, resize, move, and remove widgets. Host views are isolated so a broken widget cannot crash the launcher.
-- **Folders** — create and manage folders in the drawer and the dock, including creation by drag and drop.
-- **Personalization** — light and dark themes, Tessera or system colors, preset and custom accent colors, system or imported fonts, notification dots, and gestures.
-- **Backup and restore** — a local `.zip` file containing settings, icons, fonts, and widgets.
+- **Home screen** — four-column grid in portrait, customizable dock (up to 5 apps) and a translucent search pill. Choose Apps or Web mode, where the bar sits, accent color, corner radius, opacity, outline and search-engine icon.
+- **App drawer** — instant search with smart matching, alphabetical index, sorting, recent and most-used rows, hidden apps and themed icons.
+- **Widgets** — add, preview, resize, move and remove widgets. Host views are isolated so a broken widget cannot crash the launcher.
+- **Folders** — create and manage folders in the drawer and dock, including creation by drag and drop. The open folder is a rounded square with large icons and an inline name editor.
+- **Personalization** — light, dark or scheduled themes, wallpaper colors by default (Material You), Tessera colors as a fallback, preset and custom accents, system or imported fonts, notification dots and gestures.
+- **Backup and restore** — a local `.zip` file containing settings, icons, fonts and widgets.
 - **Setup wizard** — seven animated mosaic steps, available in Portuguese and English.
-- **Privacy** — no internet access, no analytics, and no reading of notification content.
+- **Privacy** — no internet access, no analytics and no reading of notification content.
 
 ## Installing
 
-Download `Tessera-1.0-release.apk` from the [Releases](../../releases) page, allow installation from unknown sources, and install it over an existing copy. The signing key is fixed, so settings are preserved on update. To make Tessera the default launcher, press Home and select Tessera.
+Download the signed APK from the [Releases](../../releases) page, allow installation from unknown sources, and install it over an existing copy. The signing key is fixed, so settings are preserved on update. To make Tessera the default launcher, press Home and select Tessera.
 
 ## Building from source
 
 Requirements: JDK 17, Gradle 8.9, Android SDK 34.
 
 1. Extract `tessera.zip` into an empty folder. `settings.gradle.kts` must be at the root of the extracted tree.
-2. Place `tessera.keystore` at that root. The keystore is intentionally not bundled inside the archive.
+2. To produce a signed build, place `tessera.keystore` at that root and set `TESSERA_STORE_PASSWORD` and `TESSERA_KEY_PASSWORD` in the environment. Both are optional: unsigned builds work without them, and the keystore and passwords are never bundled in the source archive.
 3. Run `gradle assembleDebug --no-daemon` or `gradle assembleRelease --no-daemon`.
 4. The APK is written to `app/build/outputs/apk/debug/` or `app/build/outputs/apk/release/`.
 
-The GitHub Actions workflow performs the same steps and publishes test builds to the `ultima` release.
+GitHub Actions unpacks `tessera.zip`, builds an **unsigned test APK** and uploads it as an artifact. The signed release APK is built locally and published manually as a release asset; neither the keystore nor its passwords are stored in this public repository.
 
 ## Credits
 
 - Developed from scratch, without forks or copied launcher code.
-- Inspired by Lawnchair, with links to the project in the About screen.
-- Newsreader font distributed under the SIL Open Font License 1.1.
+- Visual inspiration from recent Pixel Launcher and Material You; Lawnchair is credited in the About screen.
+- You can import your own font. The bundled Newsreader font is distributed under the SIL Open Font License 1.1.
 
 ## License
 
 Tessera is released under the MIT License. See [LICENSE](LICENSE). The bundled Newsreader font is distributed under the SIL Open Font License 1.1.
-
-The signing key is not part of this repository or the source archive. Public CI builds an unsigned test APK; the signed release APK is published as a release asset.
