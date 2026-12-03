@@ -5,7 +5,7 @@
 
 Tessera is a lightweight Android home screen built from scratch in Kotlin and XML. Its visual language follows recent Pixel Launcher / Material You: rounded surfaces, dynamic color from the wallpaper, squircle-ready icons and a five-app dock. Tessera's own identity lives in **motion** — mosaic tiles assembling, a wipe that grows from the icon you tapped, and a folder that opens with a dolly zoom.
 
-Version 1.0.2 (versionCode 177) is the current release in this repository.
+Version 1.0.2.1 (versionCode 178) is the current release in this repository.
 
 ## Screenshots
 
@@ -18,10 +18,10 @@ Version 1.0.2 (versionCode 177) is the current release in this repository.
 - **App drawer** — instant search with smart matching, alphabetical index, sorting, recent and most-used rows, hidden apps and themed icons. Dragging a finger along the A–Z index makes only the apps starting with that letter bounce in a subtle stagger.
 - **Widgets** — add, preview, resize, move and remove widgets. Host views are isolated so a broken widget cannot crash the launcher.
 - **Folders** — create and manage folders in the drawer and dock, including creation by drag and drop. The open folder is a rounded square with large icons and an inline name editor; it opens with a dolly zoom that starts at the icon you tapped while the home screen or drawer shrinks.
-- **Personalization** — light, dark or scheduled themes, wallpaper colors by default (Material You), Tessera colors as a fallback, preset and custom accents, system or imported fonts, notification dots and gestures.
+- **Personalization** — light, dark or scheduled themes, wallpaper colors by default (Material You), Tessera colors as a fallback, preset and custom accents, system or imported fonts and gestures.
 - **Backup and restore** — a local `.zip` file containing settings, icons, fonts and widgets.
-- **Setup wizard** — seven animated mosaic steps, available in Portuguese and English.
-- **Privacy** — no internet access, no analytics and no reading of notification content.
+- **Setup wizard** — six animated mosaic steps, available in Portuguese and English.
+- **Privacy** — no internet access, no analytics and no access to your notifications.
 
 ## Installing
 
