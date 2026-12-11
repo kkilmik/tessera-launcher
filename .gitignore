@@ -1,0 +1,14 @@
+# Build outputs
+.gradle/
+build/
+app/build/
+local.properties
+
+# Signing material must never be committed
+*.keystore
+*.jks
+signing.env
+
+# IDE files
+.idea/
+*.iml
