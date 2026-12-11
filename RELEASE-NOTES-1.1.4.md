@@ -2,6 +2,12 @@
 
 Tessera 1.1.4 (versionCode **196**) is the **Cotton Candy** release: a softer identity, a rebuilt setup wizard, expressive Settings and a completely new About page. It is still a lightweight launcher written from scratch in Kotlin and XML, with no Compose, no tracking and no internet permission.
 
+> [!WARNING]
+> **New signing key — this APK does not install over 1.0.2.1 (178) or earlier.**
+> The signing certificate changed (`451d3227…` → `cb8abd80…`), so Android will reject an update over the old app. **Save a backup first** in the old Tessera (**Settings → Backup & restore**), uninstall the old app, install 1.1.4 and restore the backup. Uninstalling erases local data.
+>
+> **Nova assinatura:** o APK 1.1.4 não instala por cima da 1.0.2.1 (178). Salve um backup em **Ajustes → Backup e restauração**, desinstale a versão antiga, instale a 1.1.4 e restaure o backup. A desinstalação apaga os dados locais. As próximas atualizações 1.1.x usam a chave nova e instalam normalmente por cima.
+
 ![Tessera home screen, app drawer and settings](https://raw.githubusercontent.com/kkilmik/tessera-launcher/main/docs/screens.png)
 
 ## Highlights
@@ -22,10 +28,11 @@ Tessera 1.1.4 (versionCode **196**) is the **Cotton Candy** release: a softer id
 
 ## Install
 
-1. Download **Tessera-1.1.4-196-release.apk** below.
-2. Allow installation from unknown sources.
-3. Install it over an existing copy — the signing key is fixed, so your settings are preserved.
-4. Press Home and choose **Tessera**.
+1. **On 1.0.2.1 or earlier:** save a backup in the old app under **Settings → Backup & restore**.
+2. Uninstall the old Tessera. This removes its local data; the backup is what preserves your choices.
+3. Install **Tessera-1.1.4-196-release.apk** below and allow installation from unknown sources if asked.
+4. Open Tessera, restore the backup under **Settings → Backup & restore**, and press Home to choose **Tessera**.
+5. Future 1.1.x updates use the new signing key and install normally over each other.
 
 ## Checksums
 

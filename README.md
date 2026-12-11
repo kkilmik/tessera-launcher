@@ -13,6 +13,9 @@
 
 **Current release:** 1.1.4 (versionCode 196) · Android 5.0+ · [Download the APK](../../releases/latest)
 
+> [!WARNING]
+> **New signing key:** Tessera 1.1.4 is signed with a different key from **1.0.2.1 (178)** and earlier. Android will refuse to install it over the old version. **Back up first** in the old app (**Settings → Backup & restore**), then uninstall the old Tessera, install 1.1.4 and restore the backup. Uninstalling erases local data. Future 1.1.x updates use the new key and install normally over each other.
+
 ## Screenshots
 
 ![Tessera home screen, app drawer and settings](docs/screens.png)
@@ -42,10 +45,13 @@
 
 ## Installing
 
-1. Open the [Releases](../../releases) page and download the latest signed APK.
-2. Allow installation from unknown sources for your browser or file manager.
-3. Install it over an existing copy — the signing key is fixed, so your settings are preserved.
-4. Press Home and choose **Tessera** as the default launcher.
+> [!IMPORTANT]
+> **Coming from 1.0.2.1 (178) or earlier?** The signing key changed. Save a backup first, uninstall the old app, then install 1.1.4 and restore the backup. Without a backup, uninstalling erases your settings, icons, fonts and widgets.
+
+1. **If you are on 1.0.2.1 or earlier:** open the old Tessera and save a backup in **Settings → Backup & restore**. Keep the `.zip` outside the app folder.
+2. Uninstall the old Tessera.
+3. Open the [Releases](../../releases) page and install the latest signed APK. Allow installation from unknown sources if asked.
+4. Open Tessera, restore the backup in **Settings → Backup & restore**, and press Home to choose **Tessera** as the default launcher.
 
 Tessera runs on **Android 5.0 (API 21)** and newer, with `targetSdk 34`.
 
@@ -81,4 +87,7 @@ Tessera is released under the **MIT License**. See [LICENSE](LICENSE).
 
 ## Português
 
-O **Tessera** é um launcher Android independente, feito do zero em Kotlin e XML. A identidade **Algodão doce** combina a flor azul da marca, superfícies rosas e movimento expressivo. A versão atual é **1.1.4 (196)**, compatível do Android 5.0 ao 14. Baixe o APK na página de releases; a chave de assinatura é fixa, então atualizar por cima preserva seus ajustes.
+O **Tessera** é um launcher Android independente, feito do zero em Kotlin e XML. A identidade **Algodão doce** combina a flor azul da marca, superfícies rosas e movimento expressivo. A versão atual é **1.1.4 (196)**, compatível do Android 5.0 ao 14.
+
+> [!WARNING]
+> **A assinatura mudou.** O APK 1.1.4 **não instala por cima da 1.0.2.1 (178)** nem de versões anteriores. Antes de desinstalar o app antigo, salve um backup em **Ajustes → Backup e restauração**. A desinstalação apaga os dados locais. Depois instale a 1.1.4 e restaure o backup. As próximas atualizações 1.1.x usam a mesma chave nova e instalam normalmente por cima.
