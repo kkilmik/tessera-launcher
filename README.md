@@ -11,7 +11,7 @@
 
 **Tessera** is an independent Android launcher written from scratch in Kotlin and XML: a Pixel-style home screen, Material You colors and the **Cotton Candy** identity (blue flower mark, pink surfaces). No Compose, no tracking and no internet permission.
 
-**Current release:** 1.1.5 (versionCode 197) · Android 5.0+ · [Download the APK](../../releases/latest)
+**Current release:** 1.1.6 (versionCode 198) · Android 5.0+ · [Download the APK](../../releases/latest)
 
 > [!WARNING]
 > **New signing key (since 1.1.4):** Tessera 1.1.4 and later use a different key from **1.0.2.1 (178)** and earlier, so Android refuses to install over the old version. **Back up first** in the old app (**Settings → Backup & restore**), then uninstall the old Tessera, install the latest release and restore the backup. Uninstalling erases local data. Releases from 1.1.4 onward share the new key and install normally over each other.
@@ -20,13 +20,14 @@
 
 ![Tessera home screen, app drawer and settings](docs/screens.png)
 
-## What's new in 1.1.5
+## What's new in 1.1.6
 
-- **Faster animations** — drawer and home entrances without rotation, a capped 150 ms stagger, hardware layers only while animating and layout springs without bounce.
-- **Cheaper blur** — fixed-radius blur in menus, scale and dimming in folders, and no blur on low-RAM devices or with animations off.
-- **Transitions between screens** — a short fade for Settings, Setup, About and the settings hub.
-- **App opening in the wizard** — System, Zoom or Reveal, with an animated preview. The setup now has 12 steps and uses the same preference as Settings.
-- **Cleaner source** — 524 string keys renamed to semantic names, unused views, strings, drawables and one layout removed, comments and UI text revised in English and Portuguese.
+- **Real home preview** — Settings now shows a compact preview with the actual dock icons, folders, search pill and current colors. No wallpaper read and no storage permission.
+- **Collapsing Appearance header** — back and search stay fixed while the large title shrinks; the duplicated subtitle and the first section header card are gone.
+- **Theme and switches** — auto, light and dark as three drawn miniatures; real switches for scheduled theme, system colors and themed icons; accent swatches morph into a squircle with a check.
+- **Wizard cleanup** — no confetti, a thin linear progress bar, matching color swatches and room for the final card to scroll clear of the buttons.
+- **Interface cleanup** — “Animações de mosaico” is now “Animações” / “Animations”, 37 redundant subtitles were removed, and repeated flowers outside the brand became simple tonal shapes. The app icon is untouched.
+- **Version label** — “Versão 1.1.6”, with the missing space fixed.
 
 ## Features
 
@@ -71,7 +72,7 @@ GitHub Actions unpacks `tessera.zip`, builds an **unsigned test APK** and upload
 |---|---|
 | `tessera.zip` | Complete Android source tree, ready to build |
 | `docs/` | Banners, app icon, screenshots and social preview |
-| `RELEASE-NOTES-1.1.5.md` | Full notes for the current release |
+| `RELEASE-NOTES-1.1.6.md` | Full notes for the current release |
 | `.github/workflows/` | CI build that validates `tessera.zip` |
 
 ## Credits
@@ -86,7 +87,7 @@ Tessera is released under the **MIT License**. See [LICENSE](LICENSE).
 
 ## Português
 
-O **Tessera** é um launcher Android independente, feito do zero em Kotlin e XML. A identidade **Algodão doce** combina a flor azul da marca, superfícies rosas e movimento expressivo. A versão atual é **1.1.5 (197)**, compatível do Android 5.0 ao 14.
+O **Tessera** é um launcher Android independente, feito do zero em Kotlin e XML. A identidade **Algodão doce** combina a flor azul da marca, superfícies rosas e movimento expressivo. A versão atual é **1.1.6 (198)**, compatível do Android 5.0 ao 14.
 
 > [!WARNING]
 > **A assinatura mudou na 1.1.4.** Versões a partir da 1.1.4 **não instalam por cima da 1.0.2.1 (178)** nem de versões anteriores. Antes de desinstalar o app antigo, salve um backup em **Ajustes → Backup e restauração**. A desinstalação apaga os dados locais. Depois instale a versão mais recente e restaure o backup. Da 1.1.4 em diante, todas usam a mesma chave e instalam normalmente por cima.
