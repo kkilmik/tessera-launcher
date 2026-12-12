@@ -11,7 +11,7 @@
 
 **Tessera** is an independent Android launcher written from scratch in Kotlin and XML: a Pixel-style home screen, Material You colors and the **Cotton Candy** identity (blue flower mark, pink surfaces). No Compose, no tracking and no internet permission.
 
-**Current release:** 1.1.6 (versionCode 198) · Android 5.0+ · [Download the APK](../../releases/latest)
+**Current release:** 1.1.6.1 (versionCode 199) · Android 5.0+ · [Download the APK](../../releases/latest)
 
 > [!WARNING]
 > **New signing key (since 1.1.4):** Tessera 1.1.4 and later use a different key from **1.0.2.1 (178)** and earlier, so Android refuses to install over the old version. **Back up first** in the old app (**Settings → Backup & restore**), then uninstall the old Tessera, install the latest release and restore the backup. Uninstalling erases local data. Releases from 1.1.4 onward share the new key and install normally over each other.
@@ -19,6 +19,16 @@
 ## Screenshots
 
 ![Tessera home screen, app drawer and settings](docs/screens.png)
+
+## What's new in 1.1.6.1
+
+Tessera 1.1.6.1 (versionCode **199**) is a bug-fix release on top of 1.1.6, with the same signing key and no new permissions.
+
+- **No crash on Android 5.0–7.1 with profiles** — `LauncherApps.getProfiles()` is only called from Android 8.0 (API 26), and app shortcuts are only advertised from Android 7.1 (API 25). The old default path could throw `NoSuchMethodError`.
+- **Safer backup restore** — a structurally invalid backup fails before anything is changed; malformed entries, unknown types, broken widget lists and missing gallery files are rejected. Widget restore only replaces current widgets on the first attempt, finishes immediately for an empty list and stays inside the grid.
+- **Settings preview updates** — the dock preview reloads when you come back from Settings.
+- **Small fixes** — Save/Restore survives activity recreation, folder names normalize tab and pipe characters, “Remove widgets” resumes the widget host after a crash, and the reveal animation no longer starts after being cancelled.
+- **Theme compatibility** — the display-cutout attribute lives in `values-v27`, so the base theme still works on Android 5.0–7.1.
 
 ## What's new in 1.1.6
 
@@ -72,7 +82,7 @@ GitHub Actions unpacks `tessera.zip`, builds an **unsigned test APK** and upload
 |---|---|
 | `tessera.zip` | Complete Android source tree, ready to build |
 | `docs/` | Banners, app icon, screenshots and social preview |
-| `RELEASE-NOTES-1.1.6.md` | Full notes for the current release |
+| `RELEASE-NOTES-1.1.6.1.md` | Full notes for the current release |
 | `.github/workflows/` | CI build that validates `tessera.zip` |
 
 ## Credits
@@ -87,7 +97,7 @@ Tessera is released under the **MIT License**. See [LICENSE](LICENSE).
 
 ## Português
 
-O **Tessera** é um launcher Android independente, feito do zero em Kotlin e XML. A identidade **Algodão doce** combina a flor azul da marca, superfícies rosas e movimento expressivo. A versão atual é **1.1.6 (198)**, compatível do Android 5.0 ao 14.
+O **Tessera** é um launcher Android independente, feito do zero em Kotlin e XML. A identidade **Algodão doce** combina a flor azul da marca, superfícies rosas e movimento expressivo. A versão atual é **1.1.6.1 (199)**, compatível do Android 5.0 ao 14.
 
 > [!WARNING]
 > **A assinatura mudou na 1.1.4.** Versões a partir da 1.1.4 **não instalam por cima da 1.0.2.1 (178)** nem de versões anteriores. Antes de desinstalar o app antigo, salve um backup em **Ajustes → Backup e restauração**. A desinstalação apaga os dados locais. Depois instale a versão mais recente e restaure o backup. Da 1.1.4 em diante, todas usam a mesma chave e instalam normalmente por cima.
