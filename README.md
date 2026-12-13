@@ -11,7 +11,7 @@
 
 **Tessera** is an independent Android launcher written from scratch in Kotlin and XML: a Pixel-style home screen, Material You colors and the **Cotton Candy** identity (blue flower mark, pink surfaces). No Compose, no tracking and no internet permission.
 
-**Current release:** 1.1.6.1 (versionCode 199) · Android 5.0+ · [Download the APK](../../releases/latest)
+**Current release:** 1.1.6.2 (versionCode 200) · Android 5.0+ · [Download the APK](../../releases/latest)
 
 > [!WARNING]
 > **New signing key (since 1.1.4):** Tessera 1.1.4 and later use a different key from **1.0.2.1 (178)** and earlier, so Android refuses to install over the old version. **Back up first** in the old app (**Settings → Backup & restore**), then uninstall the old Tessera, install the latest release and restore the backup. Uninstalling erases local data. Releases from 1.1.4 onward share the new key and install normally over each other.
@@ -19,6 +19,16 @@
 ## Screenshots
 
 ![Tessera home screen, app drawer and settings](docs/screens.png)
+
+## What's new in 1.1.6.2
+
+Tessera 1.1.6.2 (versionCode **200**) redesigns the settings menus to match the Google Pixel look. Same signing key, same permissions and the same Android 5.0+ support.
+
+- **Pixel-style settings** — neutral rounded cards, pastel circular icons with dark glyphs, compact title/subtitle rows and a search pill at the top. The large “Settings” hero, the live preview and the colorful category cards are gone.
+- **Flat hubs** — Appearance, Home screen, Drawer & search, Language and Backup & restore now open with a flat back/title bar and small accent section headers; the large collapsing title and the section pills were removed.
+- **Compact controls** — options are short 44 dp segmented pills (accent for the selected one, a thin outline for the others), switches sit on the right of the title, and the backup actions use the same rows as the rest of settings.
+- **Search** — results keep the Pixel row style and are grouped by section; deep links and the “i” help stay unchanged.
+- **Small details** — the search hint is now “Pesquisar ajustes” in Portuguese, repeated first section headings are hidden when they match the page title, and light/dark themes share the same neutral surfaces.
 
 ## What's new in 1.1.6.1
 
@@ -48,7 +58,7 @@ Tessera 1.1.6.1 (versionCode **199**) is a bug-fix release on top of 1.1.6, with
 - **Widgets** — add, preview, resize, move and remove widgets. Host views are isolated so a broken widget cannot crash the launcher.
 - **Personalization** — light, dark or scheduled themes; wallpaper colors by default (Material You); Tessera colors as a fallback; preset and custom accents; imported fonts; and gestures.
 - **Setup wizard** — 12 steps covering language, theme, color, icon shape, drawer, dock and search, app opening, gestures, default launcher and optional backup. Available in Portuguese and English, with Back and Skip.
-- **Settings** — live preview, expressive search, help explanations behind every “i”, unified primary color and the same icon shapes used on the home screen.
+- **Settings** — Pixel-style grouped rows with pastel icons, a search pill, help explanations behind every “i”, unified primary color and the same icon shapes used on the home screen.
 - **Backup and restore** — a local `.zip` file containing settings, icons, fonts and widgets. Backups restore across versions; unknown keys are ignored.
 - **Privacy** — no internet permission, no analytics, no tracking and no access to notifications.
 - **Accessibility** — TalkBack labels, 48 dp touch targets and animations that respect the system animation scale.
@@ -82,7 +92,7 @@ GitHub Actions unpacks `tessera.zip`, builds an **unsigned test APK** and upload
 |---|---|
 | `tessera.zip` | Complete Android source tree, ready to build |
 | `docs/` | Banners, app icon, screenshots and social preview |
-| `RELEASE-NOTES-1.1.6.1.md` | Full notes for the current release |
+| `RELEASE-NOTES-1.1.6.2.md` | Full notes for the current release |
 | `.github/workflows/` | CI build that validates `tessera.zip` |
 
 ## Credits
@@ -97,7 +107,7 @@ Tessera is released under the **MIT License**. See [LICENSE](LICENSE).
 
 ## Português
 
-O **Tessera** é um launcher Android independente, feito do zero em Kotlin e XML. A identidade **Algodão doce** combina a flor azul da marca, superfícies rosas e movimento expressivo. A versão atual é **1.1.6.1 (199)**, compatível do Android 5.0 ao 14.
+O **Tessera** é um launcher Android independente, feito do zero em Kotlin e XML. A identidade **Algodão doce** combina a flor azul da marca, superfícies rosas e movimento expressivo. A versão atual é **1.1.6.2 (200)**, compatível do Android 5.0 ao 14. Nesta versão, os Ajustes foram redesenhados no visual do Google Pixel, com cartões neutros, ícones pastel e uma barra de pesquisa no topo.
 
 > [!WARNING]
 > **A assinatura mudou na 1.1.4.** Versões a partir da 1.1.4 **não instalam por cima da 1.0.2.1 (178)** nem de versões anteriores. Antes de desinstalar o app antigo, salve um backup em **Ajustes → Backup e restauração**. A desinstalação apaga os dados locais. Depois instale a versão mais recente e restaure o backup. Da 1.1.4 em diante, todas usam a mesma chave e instalam normalmente por cima.
