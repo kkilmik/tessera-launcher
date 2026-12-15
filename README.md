@@ -11,7 +11,7 @@
 
 **Tessera** is an independent Android launcher written from scratch in Kotlin and XML: a Pixel-style home screen, Material You colors and the **Cotton Candy** identity (blue flower mark, pink surfaces). No Compose, no tracking and no internet permission.
 
-**Current release:** 1.1.6.2 (versionCode 200) · Android 5.0+ · [Download the APK](../../releases/latest)
+**Current release:** 1.1.6.3 (versionCode 201) · Android 5.0+ · [Download the APK](../../releases/latest)
 
 > [!WARNING]
 > **New signing key (since 1.1.4):** Tessera 1.1.4 and later use a different key from **1.0.2.1 (178)** and earlier, so Android refuses to install over the old version. **Back up first** in the old app (**Settings → Backup & restore**), then uninstall the old Tessera, install the latest release and restore the backup. Uninstalling erases local data. Releases from 1.1.4 onward share the new key and install normally over each other.
@@ -19,6 +19,17 @@
 ## Screenshots
 
 ![Tessera home screen, app drawer and settings](docs/screens.png)
+
+## What's new in 1.1.6.3
+
+Tessera 1.1.6.3 (versionCode **201**) adds a true **HSV color picker** for the accent color and fixes all remaining untranslated English texts. Same signing key, same permissions, Android 5.0+.
+
+- **True HSV accent picker** — drag in the saturation/brightness area, slide the hue bar, or type a `#RRGGBB` hex code; both directions stay in sync. The preview dot shows the *effective* theme color (dark theme clamps lightness ≥ 0.55, light theme clamps ≤ 0.72) while the hex field shows the raw picked value. A help line explains this.
+- **Free RGB accent** — stored as `accent_index = 1000` + `custom_accent_rgb` in prefs; included in backups via the generic prefs dump.
+- **Full backwards compatibility** — old custom palette indices (100…315) and existing backups keep working unchanged.
+- **All English texts fixed** — widget menus ("Move", "Size", "Details"), crash dialog (time format, "What to do"), home screen date formats, "Reload apps" toast, rename app ("Rename app (now: Name)"), folder menu ("Delete folder"), web search button ("Search for … on the web"), backup extra lines, drawer index letters.
+- **Free color everywhere** — Apply button, switches, option pills, blocked-feature badges, web search pill, index bubble, undo bar, picker circles (backup, locked, app/widget pickers), dialog buttons/choices, drawer headers, all XML drawables (`pill_selected`, `chip_selected`, `ic_lock`, `icon_circle_bg`, `index_bubble_bg`) resolved programmatically for the free color.
+- **Technical cleanup** — `RuntimeAccentResources` removed; free color resolved directly in `Context.themeColor()` via `AccentColors.exactColorOrNull()`. `TesseraActivity.onResume` recreates when `customAccentRgb` changes while `accentIndex` stays at `EXACT_INDEX`. No new dependencies, minSdk 21 preserved.
 
 ## What's new in 1.1.6.2
 
