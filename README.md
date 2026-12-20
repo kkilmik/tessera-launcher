@@ -11,7 +11,7 @@
 
 **Tessera** is an independent Android launcher written from scratch in Kotlin and XML: a Pixel-style home screen, Material You colors and the **Cotton Candy** identity (blue flower mark, pink surfaces). No Compose, no tracking and no internet permission.
 
-**Current release:** 1.1.6.3 (versionCode 201) · Android 5.0+ · [Download the APK](../../releases/latest)
+**Current release:** 1.1.6.4 (versionCode 202) · Android 5.0+ · [Download the APK](../../releases/latest)
 
 > [!WARNING]
 > **New signing key (since 1.1.4):** Tessera 1.1.4 and later use a different key from **1.0.2.1 (178)** and earlier, so Android refuses to install over the old version. **Back up first** in the old app (**Settings → Backup & restore**), then uninstall the old Tessera, install the latest release and restore the backup. Uninstalling erases local data. Releases from 1.1.4 onward share the new key and install normally over each other.
@@ -19,6 +19,13 @@
 ## Screenshots
 
 ![Tessera home screen, app drawer and settings](docs/screens.png)
+
+## What's new in 1.1.6.4
+
+Tessera 1.1.6.4 (versionCode **202**) fixes icons disappearing in the app drawer and adds tablet support. Same signing key, same permissions, Android 5.0+.
+
+- **Drawer icons no longer disappear** — the first row (and sometimes other icons) could stay invisible until the drawer was reopened. The RecyclerView item animator was competing with the drawer's staggered entrance; it is now disabled, the entrance always ends visible, and recycled tiles are reset before reuse.
+- **Tablet support** — on tablets (smallest width ≥ 600 dp) the launcher rotates instead of staying in portrait; the home screen, drawer and widgets share an adaptive grid (4 columns on phones, 5 on tablet portrait, 6 on wide tablets); folders open larger, and the search bar, dock and drawer search field are centered on large screens. Phones keep the same look as before.
 
 ## What's new in 1.1.6.3
 
@@ -62,7 +69,7 @@ Tessera 1.1.6.1 (versionCode **199**) is a bug-fix release on top of 1.1.6, with
 
 ## Features
 
-- **Home screen** — a four-column portrait grid, customizable dock with up to five apps, translucent search pill, app or web search, and controls for accent, corner radius, opacity, outline and search icon.
+- **Home screen** — a single adaptive grid (4 columns on phones, 5/6 on tablets), customizable dock with up to five apps, translucent search pill, app or web search, and controls for accent, corner radius, opacity, outline and search icon. Phones are locked to portrait; tablets rotate freely.
 - **App opening** — System, Zoom or Reveal, chosen in Settings or in the setup wizard. `startActivity` runs before any local effect.
 - **App drawer** — instant search with smart matching, A–Z index, sorting, most-used and recent rows, hidden apps, themed icons and a subtle letter-by-letter bounce when dragging the index.
 - **Folders** — create and manage folders in the drawer and dock, including drag and drop. The open folder is a rounded square with large icons, inline renaming and a dolly-zoom open animation.
@@ -103,7 +110,7 @@ GitHub Actions unpacks `tessera.zip`, builds an **unsigned test APK** and upload
 |---|---|
 | `tessera.zip` | Complete Android source tree, ready to build |
 | `docs/` | Banners, app icon, screenshots and social preview |
-| `RELEASE-NOTES-1.1.6.2.md` | Full notes for the current release |
+| `RELEASE-NOTES-1.1.6.4.md` | Full notes for the current release |
 | `.github/workflows/` | CI build that validates `tessera.zip` |
 
 ## Credits
@@ -118,7 +125,7 @@ Tessera is released under the **MIT License**. See [LICENSE](LICENSE).
 
 ## Português
 
-O **Tessera** é um launcher Android independente, feito do zero em Kotlin e XML. A identidade **Algodão doce** combina a flor azul da marca, superfícies rosas e movimento expressivo. A versão atual é **1.1.6.2 (200)**, compatível do Android 5.0 ao 14. Nesta versão, os Ajustes foram redesenhados no visual do Google Pixel, com cartões neutros, ícones pastel e uma barra de pesquisa no topo.
+O **Tessera** é um launcher Android independente, feito do zero em Kotlin e XML. A identidade **Algodão doce** combina a flor azul da marca, superfícies rosas e movimento expressivo. A versão atual é **1.1.6.4 (202)**, compatível do Android 5.0 ao 14. Nesta versão, os ícones que sumiam ao abrir a gaveta foram corrigidos e o Tessera ganhou suporte a tablets: grade adaptativa de 5 ou 6 colunas e rotação livre em telas com 600 dp ou mais. No celular nada muda.
 
 > [!WARNING]
 > **A assinatura mudou na 1.1.4.** Versões a partir da 1.1.4 **não instalam por cima da 1.0.2.1 (178)** nem de versões anteriores. Antes de desinstalar o app antigo, salve um backup em **Ajustes → Backup e restauração**. A desinstalação apaga os dados locais. Depois instale a versão mais recente e restaure o backup. Da 1.1.4 em diante, todas usam a mesma chave e instalam normalmente por cima.
